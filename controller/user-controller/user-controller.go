@@ -5,6 +5,7 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"golang.org/x/crypto/bcrypt"
 )
 
 func (h *UsersHandler) CreateUser(ctx *fiber.Ctx) error {
@@ -26,6 +27,21 @@ func (h *UsersHandler) CreateUser(ctx *fiber.Ctx) error {
 			"message": "Nama, Email, dan Password harus diisi",
 		})
 	}
+	
+	hashedPassword, err := bcrypt.GenerateFromPassword(
+		[]byte(input.Password),
+		bcrypt.DefaultCost,
+	)
+	if err != nil {
+		return ctx.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+			"status":  "error",
+			"message": "Gagal mengenkripsi password",
+			"error":   err.Error(),
+		})
+	}
+
+	// Ganti password asli dengan password hasil hash
+	input.Password = string(hashedPassword)
 
 	// Panggil repository CreateUser
 	response, err := h.users.CreateUser(ctx.Context(), input)
@@ -40,6 +56,7 @@ func (h *UsersHandler) CreateUser(ctx *fiber.Ctx) error {
 	// Response sukses
 	return ctx.Status(fiber.StatusCreated).JSON(response)
 }
+
 
 func (h *UsersHandler) GetAllUser(ctx *fiber.Ctx) error {
 	response, err := h.users.GetAllUser(ctx.Context())

@@ -32,7 +32,7 @@ func UserRoutes(grp fiber.Router) (err error) {
 	groups.Put("/updatebooking/:id", booking.UpdateOneBooking)
 	groups.Delete("/deletebooking/:id", booking.DeleteOneBooking)
 
-	groups.Get("/login", auth.Login)
+	groups.Post("/login", auth.Login)
 
 	return
 }

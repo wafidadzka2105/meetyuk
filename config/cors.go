@@ -8,7 +8,7 @@ import (
 
 var origins = []string{
 	"https://localhost:5173",
-	"http://localhost:62897",
+	"http://localhost:59300",
 }
 
 var headers = []string{

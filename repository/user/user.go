@@ -3,6 +3,7 @@ package user
 import (
 	"context"
 	"errors"
+	"log"
 	"ruangrapatbe/model"
 
 	"go.mongodb.org/mongo-driver/bson"
@@ -200,36 +201,59 @@ func (u *MUser) GetRoleUser(ctx context.Context, email string) (string, error) {
 }
 
 func (u *MUser) GetOneUser(ctx context.Context, email string, password string) (*model.UserDetail, error) {
-	collection := u.db.Collection("user")
+	log.Println("[GetOneUser] Proses login dimulai")
+	log.Println("[GetOneUser] Email:", email)
 
+	collection := u.db.Collection("users")
+
+	// ===============================
+	// STEP 1: Cari user berdasarkan email
+	// ===============================
 	filter := bson.M{
 		"email": email,
 	}
 
 	var user model.UserDetail
 
+	log.Println("[GetOneUser] Mencari user di database...")
 	err := collection.FindOne(ctx, filter).Decode(&user)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
+			log.Println("[GetOneUser] ERROR: Email tidak ditemukan")
 			return nil, errors.New("email tidak terdaftar")
 		}
+		log.Println("[GetOneUser] ERROR: Gagal query database:", err)
 		return nil, err
 	}
 
+	log.Println("[GetOneUser] User ditemukan:", user.Email)
+
+	// ===============================
+	// STEP 2: Validasi password
+	// ===============================
+	log.Println("[GetOneUser] Memvalidasi password...")
 	err = bcrypt.CompareHashAndPassword(
-		[]byte(user.Password),
-		[]byte(password),
+		[]byte(user.Password), // hash dari DB
+		[]byte(password),      // password input user
 	)
 	if err != nil {
+		log.Println("[GetOneUser] ERROR: Password salah")
 		return nil, errors.New("password salah")
 	}
 
+	log.Println("[GetOneUser] Password valid")
+
+	// ===============================
+	// STEP 3: Susun response (tanpa password)
+	// ===============================
 	response := &model.UserDetail{
 		ID:    user.ID,
 		Nama:  user.Nama,
 		Email: user.Email,
 		Role:  user.Role,
 	}
+
+	log.Println("[GetOneUser] Login berhasil untuk email:", user.Email)
 
 	return response, nil
 }
