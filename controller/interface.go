@@ -7,6 +7,8 @@ type UserController interface {
 	GetAllUser(ctx *fiber.Ctx) error
 	UpdateOneUsers(ctx *fiber.Ctx) error
 	DeleteOneUsers(ctx *fiber.Ctx) error
+	GetAllUnit(ctx *fiber.Ctx) error
+	
 }
 
 type RuanganController interface {
@@ -22,6 +24,8 @@ type BookingController interface {
 	GetAllBooking(ctx *fiber.Ctx) error
 	UpdateOneBooking(ctx *fiber.Ctx) error
 	DeleteOneBooking(ctx *fiber.Ctx) error
+	GetBookingByDate(c *fiber.Ctx) error
+	UpdateBookingStatus(ctx *fiber.Ctx) error
 }
 
 type AuthController interface {

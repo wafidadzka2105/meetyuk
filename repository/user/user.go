@@ -251,9 +251,67 @@ func (u *MUser) GetOneUser(ctx context.Context, email string, password string) (
 		Nama:  user.Nama,
 		Email: user.Email,
 		Role:  user.Role,
+		Unit:  user.Unit,
 	}
 
 	log.Println("[GetOneUser] Login berhasil untuk email:", user.Email)
 
 	return response, nil
+}
+
+// Ambil semua unit dari collection "unit"
+func (u *MUser) GetAllUnit(ctx context.Context) ([]string, error) {
+	collection := u.db.Collection("unit") // collection khusus unit
+
+	cursor, err := collection.Find(ctx, bson.M{})
+	if err != nil {
+		return nil, err
+	}
+	defer cursor.Close(ctx)
+
+	var units []string
+	for cursor.Next(ctx) {
+		var unit struct {
+			NamaUnit string `bson:"nama_unit"`
+		}
+		if err := cursor.Decode(&unit); err != nil {
+			return nil, err
+		}
+		units = append(units, unit.NamaUnit)
+	}
+
+	if err := cursor.Err(); err != nil {
+		return nil, err
+	}
+
+	return units, nil
+}
+
+func (u *MUser) InitDefaultUnit(ctx context.Context) error {
+	collection := u.db.Collection("unit")
+
+	count, err := collection.CountDocuments(ctx, bson.M{})
+	if err != nil {
+		return err
+	}
+	if count > 0 {
+		return nil // sudah ada data
+	}
+
+	defaultUnits := []interface{}{
+		bson.M{"nama_unit": "Keuangan"},
+		bson.M{"nama_unit": "Opsis"},
+		bson.M{"nama_unit": "Fasop"},
+		bson.M{"nama_unit": "Pengadaan"},
+		bson.M{"nama_unit": "Perencanaan"},
+	}
+
+	_, err = collection.InsertMany(ctx, defaultUnits)
+	return err
+}
+
+func  NewUserRepo(db *mongo.Database) *MUser {
+	return &MUser{
+		db: db,
+	}
 }

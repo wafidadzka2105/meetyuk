@@ -57,6 +57,7 @@ func (h *AuthHandler) Login(ctx *fiber.Ctx) error {
 				"nama":  user.Nama,
 				"email": user.Email,
 				"role":  user.Role,
+				"unit":  user.Unit,
 			},
 			"token": token,
 		},

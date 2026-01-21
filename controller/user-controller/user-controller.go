@@ -118,3 +118,21 @@ func (h *UsersHandler) DeleteOneUsers(ctx *fiber.Ctx) error {
 
 	return ctx.Status(fiber.StatusOK).JSON(delete)
 }
+
+func (h *UsersHandler) GetAllUnit(ctx *fiber.Ctx) error {
+	units, err := h.users.GetAllUnit(ctx.Context())
+	if err != nil {
+		return ctx.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+			"status":  "error",
+			"message": "Gagal mengambil data unit",
+			"error":   err.Error(),
+		})
+	}
+
+	return ctx.Status(fiber.StatusOK).JSON(fiber.Map{
+		"status": "success",
+		"data":   units,
+	})
+}
+
+

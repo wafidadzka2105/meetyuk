@@ -15,6 +15,7 @@ func UserRoutes(grp fiber.Router) (err error) {
 	booking := bookingcontroller.NewBoookingController(BookingRepository)
 	auth := authcontroller.NewAuthController(UserRepository)
 
+	// ================= USER =================
 	groups := grp.Group("/user")
 	groups.Post("/create", users.CreateUser)
 	groups.Get("/get/all", users.GetAllUser)
@@ -31,8 +32,10 @@ func UserRoutes(grp fiber.Router) (err error) {
 	groups.Get("/get/allbooking", booking.GetAllBooking)
 	groups.Put("/updatebooking/:id", booking.UpdateOneBooking)
 	groups.Delete("/deletebooking/:id", booking.DeleteOneBooking)
+	groups.Get("/get/book-ruangan/date", booking.GetBookingByDate)
+	groups.Put("/booking/:id/status", booking.UpdateBookingStatus)
+
 
 	groups.Post("/login", auth.Login)
-
 	return
 }

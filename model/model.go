@@ -7,11 +7,11 @@ import (
 )
 
 type Payload struct {
-	User string    `json : "user"`
-	Role string    `json : "role"`
-	Exp  time.Time `json : "exp"`
-	Iat  time.Time `json : "iat"`
-	Nbf  time.Time `json : "nbf"`
+	User string    `json:"user"`
+	Role string    `json:"role"`
+	Exp  time.Time `json:"exp"`
+	Iat  time.Time `json:"iat"`
+	Nbf  time.Time `json:"nbf"`
 }
 
 type User struct {
@@ -31,12 +31,13 @@ type UserResponse struct {
 }
 
 type Ruangan struct {
-	NamaRuangan string `json : "namaruangan" bson:"namaruangan"`
-	IDRuangan   string `json : "idruangan" bson:"idruangan"`
-	Lantai      int    `json : "lantai" bson:"lantai"`
-	Kapasitas   int    `json: "kapasitas" bson:"kapasitas"`
-	Deskripsi   string `json : "deskripsi" bson:"deskripsi"`
+    NamaRuangan string `json:"namaruangan" bson:"namaruangan"`
+    IDRuangan   string `json:"idruangan" bson:"idruangan"`
+    Lantai      int    `json:"lantai" bson:"lantai"`
+    Kapasitas   int    `json:"kapasitas" bson:"kapasitas"`
+    Deskripsi   string `json:"deskripsi" bson:"deskripsi"`
 }
+
 
 type RuanganResponse struct {
 	Status  string      `json:"status"`
@@ -45,12 +46,13 @@ type RuanganResponse struct {
 }
 
 type Booking struct {
-	NamaPeminjam string    `json : "namapeminjam" bson:"namapeminjam"`
-	Unit         string    `json : "unit" bson:"unit"`
-	Ruangan      string    `json: "ruangan" bson:"ruangan"`
-	Tanggal      time.Time `json : "tanggal" bson:"tanggal"`
-	Waktu        string    `json : "waktu" bson:"waktu"`
-	Hidangan     string    `json: "hidangan" bson:"hidangan"`
+	NamaPeminjam string    `json:"namapeminjam" bson:"namapeminjam"`
+	Unit         string    `json:"unit" bson:"unit"`
+	Ruangan      string    `json:"ruangan" bson:"ruangan"`
+	Tanggal      time.Time `json:"tanggal" bson:"tanggal"`
+	Waktu        string    `json:"waktu" bson:"waktu"`
+	Hidangan     string    `json:"hidangan" bson:"hidangan"`
+	Status       string    `json:"status" bson:"status"`
 }
 
 type BookingResponse struct {
@@ -74,3 +76,9 @@ type Login struct {
 	Email    string `json:"email" bson:"email"`
 	Password string `json:"password" bson:"password"`
 }
+
+type Unit struct {
+	ID      primitive.ObjectID `json:"id,omitempty" bson:"_id,omitempty"`
+	NamaUnit string            `json:"nama_unit" bson:"nama_unit"`
+}
+
