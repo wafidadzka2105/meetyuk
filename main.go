@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"os" // Tambahkan import ini
 	"ruangrapatbe/config"
 	"ruangrapatbe/pkg/database"
 	"ruangrapatbe/pkg/exception"
@@ -41,6 +42,13 @@ func main() {
 	routes.Init(Dbconnect)
 	routes.Router(app)
 
-	log.Println("Server running on http://localhost:5000")
-	log.Fatal(app.Listen(":5000"))
+	// --- PERBAIKAN DI SINI ---
+	// Ambil port dari environment variable Heroku
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "5000" // Gunakan port 5000 hanya jika berjalan di komputer lokal (localhost)
+	}
+
+	log.Printf("Server running on port %s", port)
+	log.Fatal(app.Listen(":" + port))
 }
